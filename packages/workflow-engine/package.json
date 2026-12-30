@@ -1,0 +1,26 @@
+{
+  "name": "@launchflow/workflow-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@launchflow/config": "workspace:*",
+    "@launchflow/core": "workspace:*",
+    "@launchflow/executor": "workspace:*",
+    "@launchflow/lifecycle": "workspace:*",
+    "@launchflow/logger": "workspace:*",
+    "@launchflow/snapshot-manager": "workspace:*"
+  }
+}

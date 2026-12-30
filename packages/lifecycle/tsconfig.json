@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@launchflow/core": ["../core/src/index.ts"],
+      "@launchflow/executor": ["../executor/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

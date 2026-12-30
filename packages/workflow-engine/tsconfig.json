@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@launchflow/config": ["../config/src/index.ts"],
+      "@launchflow/core": ["../core/src/index.ts"],
+      "@launchflow/executor": ["../executor/src/index.ts"],
+      "@launchflow/lifecycle": ["../lifecycle/src/index.ts"],
+      "@launchflow/logger": ["../logger/src/index.ts"],
+      "@launchflow/providers": ["../providers/src/index.ts"],
+      "@launchflow/snapshot-manager": ["../snapshot-manager/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

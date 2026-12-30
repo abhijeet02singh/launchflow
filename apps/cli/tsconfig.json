@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@launchflow/config": ["../../packages/config/src/index.ts"],
+      "@launchflow/core": ["../../packages/core/src/index.ts"],
+      "@launchflow/detector": ["../../packages/detector/src/index.ts"],
+      "@launchflow/diff-engine": ["../../packages/diff-engine/src/index.ts"],
+      "@launchflow/executor": ["../../packages/executor/src/index.ts"],
+      "@launchflow/lifecycle": ["../../packages/lifecycle/src/index.ts"],
+      "@launchflow/logger": ["../../packages/logger/src/index.ts"],
+      "@launchflow/permissions": ["../../packages/permissions/src/index.ts"],
+      "@launchflow/providers": ["../../packages/providers/src/index.ts"],
+      "@launchflow/setup-engine": ["../../packages/setup-engine/src/index.ts"],
+      "@launchflow/snapshot-manager": ["../../packages/snapshot-manager/src/index.ts"],
+      "@launchflow/workflow-engine": ["../../packages/workflow-engine/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

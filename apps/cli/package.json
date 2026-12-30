@@ -1,0 +1,33 @@
+{
+  "name": "@launchflow/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "launchflow": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@launchflow/config": "workspace:*",
+    "@launchflow/core": "workspace:*",
+    "@launchflow/detector": "workspace:*",
+    "@launchflow/diff-engine": "workspace:*",
+    "@launchflow/executor": "workspace:*",
+    "@launchflow/logger": "workspace:*",
+    "@launchflow/metadata-manager": "workspace:*",
+    "@launchflow/mongodb-atlas-adapter": "workspace:*",
+    "@launchflow/permissions": "workspace:*",
+    "@launchflow/providers": "workspace:*",
+    "@launchflow/release-engine": "workspace:*",
+    "@launchflow/setup-engine": "workspace:*",
+    "@launchflow/snapshot-manager": "workspace:*",
+    "@launchflow/versioning": "workspace:*",
+    "@launchflow/workflow-engine": "workspace:*",
+    "commander": "^12.1.0"
+  }
+}

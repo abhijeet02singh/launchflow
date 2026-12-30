@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@launchflow/core": ["../core/src/index.ts"],
+      "@launchflow/diff-engine": ["../diff-engine/src/index.ts"],
+      "@launchflow/logger": ["../logger/src/index.ts"],
+      "@launchflow/permissions": ["../permissions/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

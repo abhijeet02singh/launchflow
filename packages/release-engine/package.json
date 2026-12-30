@@ -1,0 +1,28 @@
+{
+  "name": "@launchflow/release-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@launchflow/core": "workspace:*",
+    "@launchflow/github-adapter": "workspace:*",
+    "@launchflow/logger": "workspace:*",
+    "@launchflow/metadata-manager": "workspace:*",
+    "@launchflow/providers": "workspace:*",
+    "@launchflow/snapshot-manager": "workspace:*",
+    "@launchflow/versioning": "workspace:*",
+    "zod": "^3.23.8"
+  }
+}

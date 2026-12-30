@@ -1,0 +1,20 @@
+# LaunchFlow M2 — Acceptance Criteria Verification Matrix
+
+**Audit Date:** 2026-11-17  
+**Mode:** `STRICT_READ_ONLY_AUDIT`
+
+| Criterion | Description | Audit Status | Source & Test Evidence |
+| :--- | :--- | :--- | :--- |
+| **AC-01** | Manual-only Android trigger (`explicit-release-only`, `manualOnly: true`) | **PASS** | [`android-pipeline-steps.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/lifecycle/src/android-pipeline-steps.ts), [`plan-engine.ts:184-198`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/workflow-engine/src/plan-engine.ts#L184-L198); `phase5-1-dag-plan-engine.test.ts`. |
+| **AC-02** | SemVer & `versionCode` engine + crash-consistent atomic bump | **PASS** | [`semver.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/versioning/src/semver.ts), [`version-transaction.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/versioning/src/version-transaction.ts); `m2-android-release.test.ts` WS1 tests (note P2-2 concurrency hardening recommended). |
+| **AC-03** | `ReleaseApprovalToken` HMAC-SHA256, binding & single-use replay prevention | **PASS** | [`release-approval.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/release-engine/src/release-approval.ts); `m2-android-release.test.ts` WS4 tests. |
+| **AC-04** | Gate 3 enforcement (`EXTERNAL_ACTIONS_BLOCKED` cannot be bypassed by token) | **PASS** | [`external-action-gated-executor.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/executor/src/executors/external-action-gated-executor.ts), [`provider-step-executor.ts:37-40`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/executor/src/executors/provider-step-executor.ts#L37-L40); `m2-android-release.test.ts` WS7 test. |
+| **AC-05** | Windows `eas.cmd` companion JS resolution (`shell: false`, `process.execPath`) | **PASS** | [`process-runner.ts:43-50,318-330`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/executor/src/process-runner.ts#L43-L50); `m2-android-release.test.ts` WS5 test. |
+| **AC-06** | Pre-trigger intent & ambiguous EAS dispatch reconciliation | **PASS** | [`release-store.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/release-engine/src/release-store.ts), [`eas-client.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/release-engine/src/eas-client.ts); `m2-android-release.test.ts` WS4 test. |
+| **AC-07** | APK download SSRF protection, ZIP/Manifest/metadata/SHA-256 verification | **FAIL** | [`apk-verifier.ts:154-158`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/release-engine/src/apk-verifier.ts#L154-L158) fails redirect SSRF revalidation requirement (**P1-2**). |
+| **AC-08** | Idempotent GitHub Releases & asset upload SHA-256 verification | **FAIL** | [`github-client.ts:552-566`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/github-adapter/src/github-client.ts#L552-L566) trusts `name` + `size` without verifying `expectedSha256` on existing assets (**P1-1**). |
+| **AC-09** | Post-release metadata sync ordering & atomic persistence | **PASS** | [`metadata-manager/src/index.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/metadata-manager/src/index.ts), [`android-pipeline-steps.ts`](file:///c:/Users/ankit/Downloads/project/launchflow/packages/lifecycle/src/android-pipeline-steps.ts); `m2-android-release.test.ts` WS3 & WS6 tests. |
+| **AC-10** | CLI `launchflow release android` options, dry-run, backward compatibility | **PARTIAL** | `--bump`, `--profile`, `--dry-run`, `--approve`, `--json` & bare `release` **PASS** (`m2-android-release.test.ts`, `cli.test.ts`); `--reconcile` only inspects intent (**P2-1**). |
+| **AC-11** | Full regression suite, typecheck, and build pass | **PASS** | `pnpm test`: **45/45 files, 1070/1070 tests passed** (`task-492`). |
+| **AC-12** | Mock/sandbox verification vs. live production boundary | **PASS** | All external tests mocked; Gate 3 strictly locked; Linux regression **NOT RUN** (Windows host only). |
+

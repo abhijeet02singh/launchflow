@@ -1,0 +1,32 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@launchflow/config": ["./packages/config/src/index.ts"],
+      "@launchflow/core": ["./packages/core/src/index.ts"],
+      "@launchflow/detector": ["./packages/detector/src/index.ts"],
+      "@launchflow/diff-engine": ["./packages/diff-engine/src/index.ts"],
+      "@launchflow/executor": ["./packages/executor/src/index.ts"],
+      "@launchflow/lifecycle": ["./packages/lifecycle/src/index.ts"],
+      "@launchflow/logger": ["./packages/logger/src/index.ts"],
+      "@launchflow/permissions": ["./packages/permissions/src/index.ts"],
+      "@launchflow/setup-engine": ["./packages/setup-engine/src/index.ts"],
+      "@launchflow/snapshot-manager": ["./packages/snapshot-manager/src/index.ts"],
+      "@launchflow/netlify-adapter": ["./packages/netlify-adapter/src/index.ts"],
+      "@launchflow/neon-adapter": ["./packages/neon-adapter/src/index.ts"],
+      "@launchflow/supabase-adapter": ["./packages/supabase-adapter/src/index.ts"],
+      "@launchflow/vercel-adapter": ["./packages/vercel-adapter/src/index.ts"],
+      "@launchflow/workflow-engine": ["./packages/workflow-engine/src/index.ts"],
+      "@launchflow/cli": ["./apps/cli/src/index.ts"]
+    }
+  },
+  "include": [
+    "apps/*/src/**/*.ts",
+    "packages/*/src/**/*.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": ["node_modules", "**/dist"]
+}
